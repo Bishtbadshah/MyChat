@@ -1,16 +1,13 @@
 const express = require("express");
 const app = express();
-const http = require("http").Server(app);
+
+const http = require("http").createServer(app);
 const io = require("socket.io")(http, {
-    cors: {
-        origin: "*",
-    }
+    cors: { origin: "*" }
 });
 
-// Public folder serve karega
 app.use(express.static("public"));
 
-// Socket connection
 io.on("connection", (socket) => {
     console.log("User Connected");
 
@@ -28,9 +25,7 @@ io.on("connection", (socket) => {
     });
 });
 
-// ---------- IMPORTANT FOR RENDER ----------
-const PORT = process.env.PORT || 3000;   // Render automatically PORT deta hai
-
+const PORT = process.env.PORT || 3000;
 http.listen(PORT, () => {
-    console.log("SERVER RUNNING → http://localhost:" + PORT);
+    console.log("SERVER RUNNING on PORT " + PORT);
 });

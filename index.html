@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MyChat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- LEFT SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="sidebar-header">
+      <img src="images/me.jpg" class="mydp">
+
+      <div class="header-icons">
+        <span onclick="openProfile()">👤</span>
+        <span onclick="openGroupPopup()">👥</span>
+        <span>⋮</span>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search or start new chat">
+    </div>
+
+    <div class="chat-list">
+
+      <div class="chat-item" onclick="openChat('Friend 1', 'images/friend1.jpg')">
+        <img src="images/friend1.jpg" class="dp">
+        <span>Friend 1</span>
+      </div>
+
+      <div class="chat-item" onclick="openChat('Friend 2', 'images/friend2.jpg')">
+        <img src="images/friend2.jpg" class="dp">
+        <span>Friend 2</span>
+      </div>
+
+      <div class="chat-item" onclick="openChat('Friend 3', 'images/default.jpg')">
+        <img src="images/default.jpg" class="dp">
+        <span>Friend 3</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT CHAT AREA -->
+  <div class="chat-area">
+
+    <div class="chat-header">
+      <img id="chatDP" src="images/friend1.jpg" class="dp">
+
+      <div class="header-text">
+        <div id="chatName">Friend 1</div>
+        <div id="status">Last seen recently</div>
+        <div id="typing"></div>
+      </div>
+    </div>
+
+    <div id="messages" class="messages"></div>
+
+    <div class="input-box">
+
+      <span class="icon-btn" onclick="chooseEmoji()">😊</span>
+
+      <label class="icon-btn">
+        📎
+        <input type="file" id="fileInput" style="display:none;">
+      </label>
+
+      <input id="msg" placeholder="Type a message">
+
+      <button class="send-btn" id="send">Send</button>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- EMOJI BOX -->
+<div id="emojiBox"
+     style="position:absolute; bottom:80px; right:20px;
+            background:#202c33; padding:10px; width:250px;
+            height:200px; overflow-y:auto; border-radius:8px;
+            display:none; border:1px solid #3a3f43;">
+</div>
+
+
+<!-- PROFILE POPUP -->
+<div id="profileBox"
+     style="position:fixed; top:50%; left:50%;
+            transform:translate(-50%,-50%);
+            width:300px; background:#202c33;
+            border:1px solid #3a3f43; padding:20px;
+            border-radius:10px; display:none; color:white;">
+
+    <h3>My Profile</h3>
+
+    <img id="profileDP" src="images/me.jpg"
+         style="width:80px;height:80px;border-radius:50%;">
+
+    <br><br>
+
+    <input type="file" id="newDP"><br><br>
+
+    <label>Name:</label><br>
+    <input id="profileName" style="width:100%;padding:8px;"><br><br>
+
+    <label>About:</label><br>
+    <input id="profileAbout" style="width:100%;padding:8px;"><br><br>
+
+    <button onclick="saveProfile()"
+            style="background:#00a884;color:white;
+                   padding:10px;width:100%;border:none;border-radius:5px;">
+        Save
+    </button><br><br>
+
+    <button onclick="closeProfile()"
+            style="background:#444;color:white;
+                   padding:10px;width:100%;border:none;border-radius:5px;">
+        Close
+    </button>
+
+</div>
+
+
+<!-- GROUP POPUP -->
+<div id="groupBox"
+     style="position:fixed; top:50%; left:50%;
+            transform:translate(-50%,-50%);
+            width:300px; background:#202c33; padding:20px;
+            border-radius:10px; border:1px solid #3a3f43;
+            display:none; color:white;">
+
+    <h3>Create Group</h3>
+
+    <label>Group Name:</label><br>
+    <input id="groupName" style="width:100%; padding:8px;"><br><br>
+
+    <label>Add Members (comma separated):</label><br>
+    <input id="groupMembers" 
+           placeholder="Friend 1, Friend 2"
+           style="width:100%; padding:8px;"><br><br>
+
+    <label>Group DP:</label><br>
+    <input type="file" id="groupDP"><br><br>
+<button onclick="createGroup()"
+            style="background:#00a884; color:white;
+                   padding:10px; width:100%; border:none;
+                   border-radius:5px;">Create</button><br><br>
+
+    <button onclick="closeGroupPopup()"
+            style="background:#444; color:white;
+                   padding:10px; width:100%; border:none;
+                   border-radius:5px;">Close</button>
+</div>
+
+
+<!-- SCRIPTS -->
+<script src="/socket.io/socket.io.js"></script>
+<script src="chat.js"></script>
+<script src="media.js"></script>
+<script src="emoji.js"></script>
+<script src="profile.js"></script>
+<script src="groups.js"></script>
+<script src="storage.js"></script>
+
+</body>
+</html>
